@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏 - 网页版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏容器 -->
+    <div class="game-container">
+        <!-- 游戏标题 -->
+        <h1>🐍 贪吃蛇游戏</h1>
+        
+        <!-- 游戏信息面板 -->
+        <div class="info-panel">
+            <div class="score-display">
+                <span class="label">当前分数：</span>
+                <span id="current-score" class="score">0</span>
+            </div>
+            <div class="high-score-display">
+                <span class="label">最高分数：</span>
+                <span id="high-score" class="score">0</span>
+            </div>
+            <div class="speed-display">
+                <span class="label">当前速度：</span>
+                <span id="speed-level" class="score">普通</span>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <!-- 控制按钮区域 -->
+        <div class="controls">
+            <button id="start-btn" class="control-btn primary">开始游戏</button>
+            <button id="pause-btn" class="control-btn" disabled>暂停</button>
+            <button id="restart-btn" class="control-btn">重新开始</button>
+        </div>
+
+        <!-- 速度选择 -->
+        <div class="speed-selector">
+            <label for="speed-select">选择难度：</label>
+            <select id="speed-select">
+                <option value="slow">简单（慢速）</option>
+                <option value="normal" selected>普通（中速）</option>
+                <option value="fast">困难（快速）</option>
+                <option value="extreme">极限（极速）</option>
+            </select>
+        </div>
+
+        <!-- 移动端控制按钮 -->
+        <div class="mobile-controls">
+            <div class="mobile-row">
+                <button id="up-btn" class="mobile-btn">↑</button>
+            </div>
+            <div class="mobile-row">
+                <button id="left-btn" class="mobile-btn">←</button>
+                <button id="down-btn" class="mobile-btn">↓</button>
+                <button id="right-btn" class="mobile-btn">→</button>
+            </div>
+        </div>
+
+        <!-- 游戏说明 -->
+        <div class="instructions">
+            <h3>📖 游戏说明</h3>
+            <ul>
+                <li><strong>电脑操作：</strong>使用方向键 ↑↓←→ 控制蛇的移动</li>
+                <li><strong>手机操作：</strong>使用屏幕上的方向按钮控制</li>
+                <li><strong>目标：</strong>吃到黄色食物增加长度和分数</li>
+                <li><strong>规则：</strong>不要撞墙，不要咬到自己</li>
+                <li><strong>暂停：</strong>按空格键或点击"暂停"按钮</li>
+            </ul>
+        </div>
+
+        <!-- 游戏结束提示（初始隐藏） -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>🎮 游戏结束！</h2>
+                <p class="final-score">你的分数：<span id="final-score">0</span></p>
+                <p class="encouragement" id="encouragement-text"></p>
+                <button id="modal-restart-btn" class="control-btn primary">再来一局</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>使用 HTML5 Canvas 和 JavaScript 制作 | 支持电脑和手机</p>
+    </footer>
+
+    <!-- 引入游戏逻辑脚本 -->
+    <script src="game.js"></script>
+</body>
+</html>
+
